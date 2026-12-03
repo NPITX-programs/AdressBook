@@ -22,8 +22,11 @@ namespace AdressBook
     {
         #region File
 
-        internal static void Write(string filepath, char sep) 
+        internal static void Write(string filepath = null, char sep = ',')
         {
+            if (filepath == null) {
+                filepath = constants.path(); 
+            }
             bool status = File.Exists(filepath); //check if the file exists
             if (status || Program.debug)
             {
@@ -76,7 +79,7 @@ namespace AdressBook
                             string contact = sr.ReadLine(); //gets the next line of text from the file
                             var cont = contact.Split(sep); //splits it by the seperator
                             dataInput dI = new dataInput();
-                            if (cont.Length == min)
+                            if (cont.Length >= min)
                             {
                                 dI.firstname = cont[0];
                                 dI.lastname = cont[1];
@@ -121,7 +124,7 @@ namespace AdressBook
             var dI = manipulateData.input(file, db);
             dI.ForEach(d =>
             {
-                var con = manipulateData.format(d);
+                var con = manipulateData.convertToContact(d);
                 if (con != null) {
                     Program.contacts.Add(con);
                 } 
@@ -131,12 +134,23 @@ namespace AdressBook
             }
             );
 
+        {
+
+        }
+
+        }
+        #endregion
+        #region export
+        internal static void outputData(bool file = true, bool db = false)
+        {
+            outputData(file, db);
+            //error
         }
         #endregion
     } //the code for fileCode
     internal static class manipulateData
     {
-        internal static List<dataInput> input(bool database = false, bool file = true)
+        internal static List<dataInput> input(bool file = true, bool database = false)
         {
             List<dataInput> fullInput = new List<dataInput>();
             if (file)
@@ -152,9 +166,38 @@ namespace AdressBook
             }
             return fullInput;
         }
-        internal static dataInput format(dataInput toFormat)
+        internal static Contact convertToContact(dataInput toFormat)
         {
+            var formatFirstName = toFormat.firstname;
+            var formatLastName = toFormat.lastname;
+            var formatEmail = toFormat.email;
+            var formatPhone = toFormat.phone;
+            var formatBuis = toFormat.buisness;
+            var formatNotes = toFormat.notes;
+            var formatIndex = toFormat.index;
+            string conFirName = formatFirstName.ToString();
+            string conLaName = formatLastName.ToString();
+            string conEmail = formatEmail.ToString();
+            string conPhone = formatPhone.ToString();
+            bool conType = Convert.ToBoolean(formatBuis);
+            string conNotes = formatNotes.ToString();
+            int conIndex = Convert.ToInt32(formatIndex)-1;
+            return storageSystem.newContact(conFirName, conLaName, conEmail, conPhone, conType, conNotes, conIndex);
             
+        } //the unformated thing to convert into the contact
+
+        internal static void output(bool file = true, bool database = false)
+        {
+            if (file)
+            {
+                dataImport.Write();
+            }
+            if (database)
+            {
+                //var values = dataImport.readDB();
+                //fullInput.AddRange(values);
+                //location for code
+            }
         }
 
     }
