@@ -2,6 +2,9 @@
 
 namespace AdressBook
 {
+    /// <summary>
+    /// important values that need to be synced, but shouldn't often (or ever) change
+    /// </summary>
     internal static class constants
     {
         internal const char seperationChar = ',';
