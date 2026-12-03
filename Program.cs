@@ -114,6 +114,7 @@ namespace AdressBook
                 _cmd.Parameters.AddWithValue("@emal", email); //set fourth paramater to input value
                 _cmd.Parameters.AddWithValue("@buisness", buisness); //set fifth paramater to input value
                 _cmd.Parameters.AddWithValue("@notes", notes); //set sixth paramater
+                _cmd.Parameters.AddWithValue("@storageid", storageID); //set seventh paramater
 
                 _conn.Open(); //open connection
 
