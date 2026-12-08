@@ -30,6 +30,15 @@ namespace AdressBook //major updates needed
 
         private void frm_addressForm_Load(object sender, EventArgs e)
         {
+            dataImport.AccessData(file, db);
+            generateList(); //generate the list, useing the default input of 0 (which will mean that it will run for the whole list. I think.
+            dgv_contacts.ClearSelection(); //make sure nothing on the table is selected
+            toolStrip_autoSave.BackColor = Color.Red; //ensure auto-save color is red (disabled)
+
+            int tblEdge = this.dgv_contacts.Width; //get the current width of the table
+            int formWidth = this.ClientSize.Width; //get the width of the form
+            distFromEdge = formWidth - tblEdge; //calculate how far the edge of the form is from the table
+            btnAddTex = btn_add.Text; //sets a variable to store the current text for the button. That way, when it's text is changed in-code, when it gets replaced, it's replaced with whatever the button had, not with a hardcoded text. So, edits in the form designer are kept!
 
         } //when form loads
         int ind = 0; //index for the current contact

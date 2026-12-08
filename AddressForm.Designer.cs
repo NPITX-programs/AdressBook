@@ -401,7 +401,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Primary Form";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frm_addressForm_Closeing);
-            this.Load += new System.EventHandler(this.exitToolStripMenuItem_Click);
+            this.Load += new System.EventHandler(this.frm_addressForm_Load);
             this.Resize += new System.EventHandler(this.frm_addressForm_reSize);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
