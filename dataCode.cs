@@ -143,7 +143,7 @@ namespace AdressBook
         #region export
         internal static void outputData(bool file = true, bool db = false)
         {
-            manipulateData.output(file, db);
+            outputData(file, db);
             //error
         }
         #endregion
