@@ -1,10 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
-using System.Windows.Documents;
 using System.Windows.Forms;
-using System.Windows.Shapes;
 
 namespace AdressBook
 {
@@ -143,7 +140,7 @@ namespace AdressBook
         #region export
         internal static void outputData(bool file = true, bool db = false)
         {
-            outputData(file, db);
+            manipulateData.output(file, db);
             //error
         }
         #endregion
