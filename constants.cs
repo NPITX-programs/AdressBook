@@ -20,7 +20,8 @@ namespace AdressBook
         } //the final path to the file
         internal const string preMadeErrorMsg = "I'm sorry dave, I'm afraid I can't do that";
     }
-    internal partial class inputTypes 
+    internal partial class inputTypes //todo: create some sort of config thing
+                                      //possible todo: auto-detect if database exists?
     {
         internal static bool file = true;
         internal static bool db = false;
