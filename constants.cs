@@ -25,6 +25,11 @@ namespace AdressBook
         internal static bool file = false;
         internal static bool db = true;
     }
+    internal partial class outputTypes
+    {
+        internal static bool file = false;
+        internal static bool db = false;
+    }
     internal partial class settings
     {
         internal const bool debug = true;
